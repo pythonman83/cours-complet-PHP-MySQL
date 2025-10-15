@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="author" content="Polo">
+    <meta name="description" content="Cours complet PHP/MySQL pour débutants - Créez une application de gestion de stock avec alertes. De zéro à l'application complète.">
+    <meta name="keywords" content="PHP, MySQL, Tutoriel, Débutants, Gestion de stock, Application web, XAMPP, Base de données, Authentification, Sécurité, CRUD, Sessions, Classes PHP">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="French">
+    <meta name="revisit-after" content="7 days">
+    <meta name="theme-color" content="#00c853">
+    <meta property="og:title" content="Cours Complet PHP/MySQL - Gestion de Stock">
+    <meta property="og:description" content="Cours complet PHP/MySQL pour débutants - Créez une application de gestion de stock avec alertes. De zéro à l'application complète.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="http://greencart.com">
+
+    <link rel="shortcut icon" href="images/favicon.png" type="image/x-icon">
+
+    <title>Cours complet PHP/MySQL - Gestion des stocks</title>
+
+    <!-- html2pdf.js pour la génération PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <link rel="stylesheet" href="css/styles.css">
+
+    <style>
+
+    </style>
+</head>
+<body>
+    <div class="container" id="pdfContent">
+        <header>
+            <!-- 🌀 Logo GreenCart à gauche avec effet pulse -->
+            <div class="logo-container">
+                <img src="images/favicon.png" alt="Logo GreenCart" class="header-logo">
+            </div>
+            
+            <!-- 📄 Bouton PDF à droite -->
+            <div class="pdf-button-container">
+                <button id="downloadPdfBtn" title="Télécharger le cours en PDF" aria-label="Télécharger le cours complet en format PDF">
+                    <span>📄</span>
+                    <span>Télécharger PDF</span>
+                </button>
+            </div>
+            
+            <h1>🧠 Cours complet PHP/MySQL 🧠</h1>
+            <p>Application de gestion des stocks - <span class="greencart">GreenCart</span> -</p>
+            <p>En partant de zéro à l'application complète</p>
+            <div id="datetime" class="datetime"></div>
+        </header>
+
+        <nav>
+            <a href="#introduction">Introduction</a>
+            <a href="#installation">Installation</a>
+            <a href="#database">Base de données</a>
+            <a href="#structure">Structure</a>
+            <a href="#code">Code PHP</a>
+            <a href="#guide">Utilisation</a>
+        </nav>
+
+        <div class="content">
+            <div class="toc">
+                <h2>📚 Table des matières</h2>
+                <ul>
+                    <li><a href="#introduction">Introduction</a></li>
+                    <li><a href="#installation">Étapes pour installer XAMPP</a></li>
+                    <li><a href="#database">Création de la base de données MySQL</a></li>
+                    <li><a href="#structure">Structure et fichiers du projet</a></li>
+                    <li><a href="#code">Détails du code PHP du projet</a>
+                        <ul>
+                            <li><a href="#database-php">1. config/database.php</a></li>
+                            <li><a href="#auth-php">2. classes/Auth.php</a></li>
+                            <li><a href="#product-php">3. classes/Product.php</a></li>
+                            <li><a href="#security-php">4. security.php</a></li>
+                            <li><a href="#index-php">5. index.php</a></li>
+                            <li><a href="#login-php">6. login.php</a></li>
+                            <li><a href="#logout-php">7. logout.php</a></li>
+                            <li><a href="#admin-php">8. admin.php</a></li>
+                            <li><a href="#test-php">9. test_installation.php</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#guide">Guide d'installation et d'utilisation</a></li>
+                    <li><a href="#conclusion">Conclusion</a></li>
+                </ul>
+            </div>
+
+            <section id="introduction">
+                <h2>🚀 Introduction</h2>
+                <p>Bienvenue dans ce cours complet PHP/MySQL destiné aux grands débutants.</p>
+                
+                <p>Nous allons construire et décortiquer pas à pas une application web de gestion de stock avec alertes, en nous appuyant sur le projet existant conçu en HTML5, CSS3, Bootstrap 5.3.0 et JavaScript appelé <strong>"GreenCart"</strong> qui permet de gérer les stocks d'un supermarché.</p>
+                
+                <p>Vous apprendrez à installer votre environnement (XAMPP), à créer une base de données MySQL, puis à comprendre en détail chaque fichier du projet (PHP et SQL) et les concepts fondamentaux impliqués : connexion à MySQL, utilisation des sessions PHP pour la gestion d'authentification, exécution de requêtes SQL (CRUD : Create, Read, Update, Delete), notions de sécurité (mots de passe hashés, token CSRF, etc.) et structure d'une application PHP moderne (utilisation de classes, séparation du code, etc.).</p>
+                
+                <p>Le cours inclut également des conseils pour tester l'application, résoudre les erreurs courantes, et même la déployer sur un hébergement gratuit.</p>
+
+                <p>Nous commencerons de zéro, donc pas d'inquiétude si vous n'avez jamais codé en PHP/MySQL : chaque étape sera expliquée en détail, avec du code commenté ligne par ligne et des illustrations au besoin.</p>
+
+                <div class="success">
+                    <strong>🎯 Objectif final :</strong> qu'à la fin du cours, vous ayez fait fonctionner l'application de gestion de stock sur votre propre machine et que vous en compreniez intimement le fonctionnement interne.
+                </div>
+            </section>
+
+            <section id="installation">
+                <h2>⚙️ Installation de l'environnement XAMPP</h2>
+                <p>Pour développer et exécuter une application PHP/MySQL en local, la solution la plus simple est d'utiliser <strong>XAMPP</strong> -- un package tout-en-un qui installe Apache (serveur web), PHP (langage côté serveur) et MySQL/MariaDB (serveur de base de données), ainsi que d'autres outils utiles comme phpMyAdmin.</p>
+
+                <h3>Étapes pour installer XAMPP :</h3>
+
+                <div class="step">
+                    <strong>1. Téléchargement :</strong> Rendez-vous sur le site officiel Apache Friends (<a href="https://www.apachefriends.org" target="_blank">https://www.apachefriends.org</a>) et téléchargez XAMPP pour votre système d'exploitation (Windows, Linux ou macOS). Choisissez la version incluant PHP 8.x de préférence (l'application devrait fonctionner sur PHP ≥ 7.4).
+                </div>
+
+                <div class="step">
+                    <strong>2. Installation :</strong> Lancez l'installateur et suivez les instructions par défaut. Vous pouvez installer Apache, MySQL, et phpMyAdmin (ils sont inclus par défaut). Choisissez le répertoire d'installation (sous Windows, souvent <code>C:\xampp\</code>).
+                </div>
+
+                <div class="step">
+                    <strong>3. Lancement de XAMPP :</strong> Après l'installation, ouvrez le <strong>panneau de contrôle XAMPP</strong>. Vous devriez y voir la liste des services disponibles (Apache, MySQL, etc.).
+                </div>
+
+                <div class="note">
+                    <strong>💡 Interface du panneau de contrôle XAMPP :</strong> Il permet de démarrer/arrêter le serveur Apache (serveur web) et MySQL (serveur de base de données). Apache et MySQL doivent être en vert pour être actifs.
+                </div>
+
+                <div class="step">
+                    <strong>4. Démarrage d'Apache et MySQL :</strong> Dans le panneau de contrôle, cliquez sur <strong>Start</strong> en face d'<strong>Apache</strong> et de <strong>MySQL</strong>. Les indicateurs devraient passer au <strong>vert</strong>, signifiant que le serveur web et le serveur SQL tournent bien en arrière-plan. Si un pare-feu Windows vous demande une autorisation, acceptez pour qu'Apache/MySQL puissent fonctionner.
+                </div>
+
+                <div class="step">
+                    <strong>5. Vérification :</strong> Ouvrez votre navigateur web et tapez <code>http://localhost/</code>. Si Apache fonctionne, vous devriez voir la page d'accueil de XAMPP (ou une page index vide). Vous pouvez également accéder à <strong>phpMyAdmin</strong> en naviguant vers <code>http://localhost/phpmyadmin/</code> -- cet outil web vous permettra de gérer visuellement vos bases de données MySQL.
+                </div>
+
+                <div class="success">
+                    ✅ XAMPP est maintenant en place. Nous allons pouvoir passer à la configuration de la base de données pour notre application.
+                </div>
+            </section>
+
+            <section id="database">
+                <h2>🗄️ Création de la base de données MySQL</h2>
+                <p>Notre application a besoin d'une base de données MySQL pour stocker les informations. Nous devons donc créer une base nommée (par exemple) <strong>gestion_stock_complet</strong> et y créer les tables nécessaires (produits, utilisateurs, etc.). Deux approches s'offrent à nous :</p>
+
+                <ul>
+                    <li><strong>A. Utiliser l'interface phpMyAdmin (méthode manuelle)</strong></li>
+                    <li><strong>B. Exécuter le script SQL fourni (create_database.sql) qui automatise la création (méthode automatique)</strong></li>
+                </ul>
+
+                <h3>A. Création de la base via phpMyAdmin (méthode manuelle)</h3>
+
+                <div class="step">
+                    <strong>1. Accéder à phpMyAdmin :</strong> Dans votre navigateur, ouvrez <code>http://localhost/phpmyadmin/</code>. Vous devriez voir l'interface phpMyAdmin s'afficher. Par défaut, aucune authentification n'est requise sous XAMPP (ou user "root" sans mot de passe).
+                </div>
+
+                <div class="step">
+                    <strong>2. Créer une nouvelle base de données :</strong> Dans phpMyAdmin, sur le panneau de gauche, cliquez sur <strong>Nouvelle base de données</strong> (ou l'onglet <strong>Bases de données</strong> puis champ "Créer base de données"). Choisissez un nom, par exemple <code>gestion_stock_complet</code> (ce nom est important car le fichier de configuration l'utilisera) et cliquez sur <strong>Créer</strong>.
+                </div>
+
+                <div class="step">
+                    <strong>3. Créer les tables :</strong> Une fois la base sélectionnée, vous pouvez créer des tables manuellement (via l'onglet <strong>SQL</strong> en exécutant des requêtes CREATE TABLE, ou via l'onglet <strong>Structure</strong> en remplissant un formulaire). Cependant, pour aller plus vite, nous allons plutôt utiliser le script SQL fourni.
+                </div>
+
+                <h3>B. Création de la base via le script SQL (méthode automatique)</h3>
+
+                <p>Le projet <em>GreenCart</em> fournit un fichier SQL nommé <strong>create_database.sql</strong>, qui contient toutes les instructions pour créer la base de données et les tables nécessaires, avec même des données d'exemple. Nous allons utiliser ce script pour tout installer d'un coup.</p>
+
+                <h4>Étapes pour exécuter le script SQL :</h4>
+
+                <div class="step">
+                    <strong>1. Localisation du fichier :</strong> Assurez-vous d'avoir accès au fichier <code>create_database.sql</code> fourni (par exemple, placez-le sur votre bureau ou localisez-le dans l'archive du projet).
+                </div>
+
+                <div class="step">
+                    <strong>2. Ouverture de phpMyAdmin :</strong> Comme précédemment, rendez-vous sur <code>http://localhost/phpmyadmin/</code>, puis cliquez sur l'onglet <strong>Importer</strong>.
+                </div>
+
+                <div class="step">
+                    <strong>3. Importation du script :</strong> Dans la section d'import, cliquez sur <strong>Choisissez un fichier</strong> et sélectionnez le fichier <code>create_database.sql</code> sur votre disque. Puis validez en cliquant sur <strong>Exécuter</strong> (ou <strong>Importer</strong>).
+                </div>
+
+                <div class="step">
+                    <strong>4. Résultat :</strong> phpMyAdmin va exécuter toutes les commandes SQL du fichier. Si tout se passe bien, vous verrez un message de succès. La base <code>gestion_stock_complet</code> aura été créée avec ses tables. Actualisez la liste des tables pour vérifier : vous devriez voir au minimum une table <strong>products</strong> et une table <strong>users</strong>.
+                </div>
+
+                <h3>Contenu du script create_database.sql</h3>
+
+                <p>Jetons un œil au contenu de create_database.sql pour comprendre ce qu'il fait exactement :</p>
+
+                <pre><code>-- Création de la base de données
+CREATE DATABASE IF NOT EXISTS gestion_stock_complet 
+CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+USE gestion_stock_complet;
+
+-- Table des produits
+CREATE TABLE IF NOT EXISTS products (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nom VARCHAR(255) NOT NULL,
+    stock INT NOT NULL DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+-- Table des utilisateurs
+CREATE TABLE IF NOT EXISTS users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    last_login TIMESTAMP NULL,
+    is_active BOOLEAN DEFAULT TRUE
+);</code></pre>
+
+                <p>Comme on le voit, le script crée la base <strong>gestion_stock_complet</strong> (avec l'encodage UTF-8), puis deux tables : <strong>products</strong> (pour les produits en stock) et <strong>users</strong> (pour les comptes utilisateurs). Les champs principaux :</p>
+
+                <ul>
+                    <li><strong>products</strong> : id (clé primaire auto-incrémentée), nom (nom du produit), stock (quantité en stock), created_at et updated_at pour les dates d'ajout/mise à jour.</li>
+                    <li><strong>users</strong> : id (clé primaire), username, email, password_hash (on stocke le mot de passe hashé pour des raisons de sécurité, pas en clair), created_at, last_login (date de dernière connexion), is_active (booléen pour éventuellement désactiver un compte).</li>
+                </ul>
+
+                <h4>Données de démonstration</h4>
+
+                <p>Le script insère aussi des données de démonstration :</p>
+
+                <pre><code>-- Insertion de 5 produits fictifs
+INSERT INTO products (nom, stock) VALUES
+('Laptop Dell XPS', 12),
+('iPhone 13 Pro', 8),
+('Samsung Galaxy S21', 3),
+('iPad Air', 15),
+('Sony WH-1000XM4', 1);
+
+-- Insertion de deux utilisateurs
+INSERT INTO users (username, email, password_hash) VALUES
+('admin', 'admin@exemple.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi'),
+('polo', 'polo@gmail.com', '$2y$10$xQzH7Z0FgY4ksJ6P8f8z2eF1w3X4z5y6a7b8c9d0e1f2g3h4i5j6k');</code></pre>
+
+                <div class="note">
+                    <strong>💡 Hash de mot de passe :</strong> Les valeurs étranges commençant par <code>$2y$10$...</code> sont des hash <em>bcrypt</em> des mots de passe en clair. PHP fournit la fonction <code>password_hash()</code> pour générer ces chaînes sécurisées. Par exemple, <code>$2y$10$92IX...</code> est le hash de "admin123". L'application utilisera <code>password_verify()</code> pour comparer un mot de passe saisi avec ce hash stocké, garantissant que le mot de passe original n'est jamais exposé en clair dans la base.
+                </div>
+
+                <p>Deux utilisateurs sont insérés:</p>
+                <ul>
+                    <li><strong>admin</strong> : email admin@exemple.com, mot de passe <strong>admin123</strong> (le hash stocké correspond à "admin123"). Ce sera le compte administrateur.</li>
+                    <li><strong>polo</strong> : email polo@gmail.com, mot de passe <strong>bismuth</strong> (également stocké sous forme de hash). Ce compte sert de démonstration dans l'interface de login.</li>
+                </ul>
+
+                <p>Enfin, le script crée quelques <strong>index</strong> sur les tables (sur stock, nom pour products, et sur username, email pour users) afin d'optimiser les requêtes fréquentes.</p>
+
+                <div class="success">
+                    ✅ À ce stade, votre base MySQL est prête avec les tables <strong>users</strong> et <strong>products</strong> initialisées. Vous pouvez vérifier dans phpMyAdmin en parcourant les tables : elles doivent contenir les entrées insérées (par ex., 5 lignes dans products).
+                </div>
+            </section>
+
+            <section id="structure">
+                <h2>📁 Structure et fichiers du projet</h2>
+                
+                <p>Le projet se compose de plusieurs fichiers PHP organisés de manière logique, plus quelques ressources statiques (CSS, JS, images, SQL). Voici les principaux fichiers PHP fournis et <strong>leur rôle</strong> dans l'application :</p>
+
+                <ul>
+                    <li><strong>config/database.php</strong> -- Paramètres de connexion et classe de gestion de la connexion à la base de données (utilise PDO).</li>
+                    <li><strong>classes/Auth.php</strong> -- Classe gérant l'authentification des utilisateurs (login, logout, inscription, vérification de session, etc.).</li>
+                    <li><strong>classes/Product.php</strong> -- Classe gérant les opérations CRUD sur les produits en stock (ajout, modification, suppression, etc.), ainsi que des fonctionnalités comme le calcul de statistiques ou l'export CSV des données.</li>
+                    <li><strong>security.php</strong> -- Fichier optionnel définissant des constantes de sécurité (ex: durée de session, nombre max de tentatives) et une classe SecurityManager pour gérer des aspects de sécurité (anti-bruteforce, tokens sécurisés...). ⚠️ Ce module est plus <strong>avancé</strong> et n'est pas strictement nécessaire pour faire tourner l'application de base.</li>
+                    <li><strong>index.php</strong> -- Page principale de l'application (interface de gestion des stocks). Cette page est protégée : on ne peut y accéder que si l'utilisateur est connecté.</li>
+                    <li><strong>login.php</strong> -- Page de connexion des utilisateurs. Contient le formulaire de login (nom d'utilisateur/email + mot de passe) et la logique PHP pour traiter la soumission.</li>
+                    <li><strong>logout.php</strong> -- Page très simple pour déconnecter l'utilisateur (détruit la session en cours et redirige vers la page de login).</li>
+                    <li><strong>admin.php</strong> -- Page d'administration des utilisateurs. Accessible uniquement à l'utilisateur "admin". Permet de créer de nouveaux comptes utilisateur.</li>
+                    <li><strong>test_installation.php</strong> -- Script de diagnostic pour vérifier que tout est correctement installé/configuré.</li>
+                </ul>
+
+                <h3>Arborescence du projet</h3>
+
+                <pre><code>GreenCart/
+├── config/
+│   └── database.php
+├── classes/
+│   ├── Auth.php
+│   └── Product.php
+├── css/
+│   └── styles.css
+├── js/
+│   └── app.js
+├── api/
+│   ├── add_product.php
+│   ├── get_products.php
+│   ├── update_stock.php
+│   └── delete_product.php
+├── images/
+│   └── icone.png
+├── sql/
+│   └── create_database.sql
+├── index.php
+├── login.php
+├── logout.php
+├── admin.php
+├── security.php
+└── test_installation.php</code></pre>
+
+                <p>Pour rester concentrés sur PHP/MySQL, nous allons détailler surtout les fichiers PHP listés plus haut et le script SQL que nous avons déjà vu, en expliquant <strong>chaque portion de code en français</strong>.</p>
+            </section>
+
+            <section id="code">
+                <h2>💻 Détails du code PHP du projet</h2>
+                
+                <p>Nous allons maintenant ouvrir chaque fichier PHP principal et expliquer son contenu <strong>ligne par ligne</strong> (ou par petit bloc logique) afin de comprendre exactement comment l'application fonctionne.</p>
+
+                <h3 id="database-php">1. Fichier config/database.php -- Connexion à MySQL via PDO</h3>
+
+                <p>Ce fichier contient la configuration de base de données et la définition de la classe <strong>Database</strong> utilisée pour se connecter à MySQL. Voici son contenu commenté :</p>
+
+                <pre><code>&lt;?php
+/**
+ * Configuration de la base de données
+ * Modifiez ces paramètres selon votre environnement
+ */
+
+// Paramètres de connexion à la base de données
+define('DB_HOST', 'localhost');
+define('DB_NAME', 'gestion_stock_complet');
+define('DB_USER', 'root');
+define('DB_PASS', '');
+define('DB_CHARSET', 'utf8mb4');
+
+// Classe Database pour gérer la connexion PDO
+class Database {
+    private static $instance = null;
+    private $connection;
+
+    // Constructeur privé
+    private function __construct() {
+        try {
+            $dsn = "mysql:host=" . DB_HOST . ";dbname=" . DB_NAME . ";charset=" . DB_CHARSET;
+            
+            $this->connection = new PDO($dsn, DB_USER, DB_PASS, [
+                PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+                PDO::ATTR_EMULATE_PREPARES => false,
+                PDO::MYSQL_ATTR_INIT_COMMAND => "SET NAMES utf8mb4"
+            ]);
+        } catch (PDOException $e) {
+            die('Erreur de connexion à la base de données : ' . $e->getMessage());
+        }
+    }
+
+    // Méthode du modèle singleton
+    public static function getInstance() {
+        if (self::$instance === null) {
+            self::$instance = new Database();
+        }
+        return self::$instance;
+    }
+
+    // Retourne la connexion PDO
+    public function getConnection() {
+        return $this->connection;
+    }
+}
+?&gt;</code></pre>
+
+                <div class="note">
+                    <strong>Points clés :</strong>
+                    <ul>
+                        <li>Les constantes <code>DB_HOST</code>, <code>DB_NAME</code>, <code>DB_USER</code>, <code>DB_PASS</code> permettent de configurer facilement la connexion</li>
+                        <li>La classe Database implémente un <strong>singleton</strong> : une seule instance de connexion pour toute l'application</li>
+                        <li>Utilisation de <strong>PDO</strong> (PHP Data Objects) pour une connexion sécurisée</li>
+                        <li>Les options PDO configurent le mode d'erreur, le mode de récupération et désactivent l'émulation des requêtes préparées</li>
+                    </ul>
+                </div>
+
+                <h3 id="auth-php">2. Fichier classes/Auth.php -- Authentification des utilisateurs</h3>
+
+                <p>Le fichier Auth.php définit la classe Auth responsable de toute la logique d'authentification : connexion (login), déconnexion (logout), création de compte (register), vérification de session, etc.</p>
+
+                <pre><code>&lt;?php
+require_once __DIR__ . '/../config/database.php';
+
+class Auth {
+    private $db;
+
+    public function __construct() {
+        $this->db = Database::getInstance()->getConnection();
+        
+        // Démarrer la session si ce n'est pas déjà fait
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+    }
+
+    /**
+     * Authentifie un utilisateur (login)
+     */
+    public function login($username, $password) {
+        try {
+            // 1. Validation des données d'entrée
+            if (empty($username) || empty($password)) {
+                return ['success' => false, 'message' => 'Veuillez remplir tous les champs'];
+            }
+
+            // 2. Rechercher l'utilisateur dans la base
+            $stmt = $this->db->prepare("
+                SELECT id, username, email, password_hash, is_active
+                FROM users
+                WHERE (username = ? OR email = ?) AND is_active = 1
+            ");
+            $stmt->execute([$username, $username]);
+            $user = $stmt->fetch();
+
+            if (!$user) {
+                return ['success' => false, 'message' => 'Identifiants incorrects'];
+            }
+
+            // 3. Vérifier le mot de passe
+            if (!password_verify($password, $user['password_hash'])) {
+                return ['success' => false, 'message' => 'Identifiants incorrects'];
+            }
+
+            // 4. Créer la session
+            $_SESSION['user_id'] = $user['id'];
+            $_SESSION['username'] = $user['username'];
+            $_SESSION['email'] = $user['email'];
+            $_SESSION['login_time'] = time();
+
+            // 5. Mettre à jour la dernière connexion
+            $this->updateLastLogin($user['id']);
+
+            return [
+                'success' => true,
+                'message' => 'Connexion réussie',
+                'user' => [
+                    'id' => $user['id'],
+                    'username' => $user['username'],
+                    'email' => $user['email']
+                ]
+            ];
+        } catch (PDOException $e) {
+            error_log('Erreur lors de la connexion : ' . $e->getMessage());
+            return ['success' => false, 'message' => 'Erreur technique'];
+        }
+    }
+
+    /**
+     * Déconnecte l'utilisateur (logout)
+     */
+    public function logout() {
+        $_SESSION = array();
+        
+        if (ini_get("session.use_cookies")) {
+            $params = session_get_cookie_params();
+            setcookie(session_name(), '', time() - 42000,
+                $params["path"], $params["domain"],
+                $params["secure"], $params["httponly"]
+            );
+        }
+        
+        session_destroy();
+        return ['success' => true, 'message' => 'Déconnexion réussie'];
+    }
+
+    /**
+     * Vérifie si un utilisateur est connecté
+     */
+    public function isLoggedIn() {
+        return isset($_SESSION['user_id']) && !empty($_SESSION['user_id']);
+    }
+
+    /**
+     * Redirige vers la page de connexion si non authentifié
+     */
+    public function requireLogin() {
+        if (!$this->isLoggedIn()) {
+            header('Location: login.php');
+            exit();
+        }
+    }
+
+    /**
+     * Crée un nouvel utilisateur (inscription)
+     */
+    public function register($username, $email, $password) {
+        try {
+            // Validations
+            if (empty($username) || empty($email) || empty($password)) {
+                return ['success' => false, 'message' => 'Tous les champs sont requis'];
+            }
+
+            if (strlen($username) < 3) {
+                return ['success' => false, 'message' => 'Le nom d\'utilisateur doit contenir au moins 3 caractères'];
+            }
+
+            if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+                return ['success' => false, 'message' => 'Adresse email invalide'];
+            }
+
+            if (strlen($password) < 6) {
+                return ['success' => false, 'message' => 'Le mot de passe doit contenir au moins 6 caractères'];
+            }
+
+            // Vérifier l'unicité
+            $stmt = $this->db->prepare("SELECT id FROM users WHERE username = ? OR email = ?");
+            $stmt->execute([$username, $email]);
+            if ($stmt->fetch()) {
+                return ['success' => false, 'message' => 'Ce nom d\'utilisateur ou email existe déjà'];
+            }
+
+            // Hachage du mot de passe
+            $passwordHash = password_hash($password, PASSWORD_DEFAULT);
+
+            // Insertion
+            $stmt = $this->db->prepare("
+                INSERT INTO users (username, email, password_hash)
+                VALUES (?, ?, ?)
+            ");
+            $result = $stmt->execute([$username, $email, $passwordHash]);
+
+            if ($result) {
+                return [
+                    'success' => true,
+                    'message' => 'Compte créé avec succès',
+                    'user_id' => $this->db->lastInsertId()
+                ];
+            }
+
+            return ['success' => false, 'message' => 'Erreur lors de la création du compte'];
+        } catch (PDOException $e) {
+            error_log('Erreur lors de l\'inscription : ' . $e->getMessage());
+            return ['success' => false, 'message' => 'Erreur technique'];
+        }
+    }
+
+    /**
+     * Génère un token CSRF
+     */
+    public function generateCSRFToken() {
+        if (!isset($_SESSION['csrf_token'])) {
+            $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+        }
+        return $_SESSION['csrf_token'];
+    }
+
+    /**
+     * Vérifie un token CSRF
+     */
+    public function validateCSRFToken($token) {
+        return isset($_SESSION['csrf_token']) && hash_equals($_SESSION['csrf_token'], $token);
+    }
+
+    private function updateLastLogin($userId) {
+        try {
+            $stmt = $this->db->prepare("UPDATE users SET last_login = NOW() WHERE id = ?");
+            $stmt->execute([$userId]);
+        } catch (PDOException $e) {
+            error_log('Erreur lors de la mise à jour de last_login : ' . $e->getMessage());
+        }
+    }
+}
+?&gt;</code></pre>
+
+                <div class="note">
+                    <strong>Fonctionnalités clés de la classe Auth :</strong>
+                    <ul>
+                        <li><strong>login()</strong> : Vérifie les identifiants et crée une session</li>
+                        <li><strong>logout()</strong> : Détruit la session en cours</li>
+                        <li><strong>isLoggedIn()</strong> : Vérifie si l'utilisateur est connecté</li>
+                        <li><strong>requireLogin()</strong> : Force la redirection vers login si non connecté</li>
+                        <li><strong>register()</strong> : Crée un nouveau compte utilisateur</li>
+                        <li><strong>generateCSRFToken() / validateCSRFToken()</strong> : Protection contre les attaques CSRF</li>
+                    </ul>
+                </div>
+
+                <h3 id="product-php">3. Fichier classes/Product.php -- Gestion des produits</h3>
+
+                <p>La classe Product encapsule la logique métier liée aux produits (articles en stock). Elle interagit avec la table products de la base de données pour effectuer les opérations CRUD.</p>
+
+                <pre><code>&lt;?php
+require_once __DIR__ . '/../config/database.php';
+
+class Product {
+    private $db;
+
+    public function __construct() {
+        $this->db = Database::getInstance()->getConnection();
+    }
+
+    /**
+     * Récupère tous les produits
+     */
+    public function getAllProducts() {
+        try {
+            $stmt = $this->db->query("SELECT * FROM products ORDER BY id ASC");
+            return $stmt->fetchAll();
+        } catch (PDOException $e) {
+            error_log('Erreur lors de la récupération des produits : ' . $e->getMessage());
+            return [];
+        }
+    }
+
+    /**
+     * Ajoute un nouveau produit
+     */
+    public function addProduct($nom, $stock) {
+        try {
+            $nom = trim($nom);
+            if (empty($nom)) {
+                return ['success' => false, 'message' => 'Veuillez saisir un nom de produit'];
+            }
+
+            $stock = (int)$stock;
+            if ($stock < 0) {
+                $stock = 0;
+            }
+
+            $stmt = $this->db->prepare("INSERT INTO products (nom, stock) VALUES (?, ?)");
+            $result = $stmt->execute([$nom, $stock]);
+
+            if ($result) {
+                $newId = $this->db->lastInsertId();
+                $isLowStock = $stock <= 5;
+
+                return [
+                    'success' => true,
+                    'message' => 'Produit ajouté avec succès!',
+                    'id' => $newId,
+                    'lowStock' => $isLowStock
+                ];
+            }
+
+            return ['success' => false, 'message' => 'Erreur lors de l\'ajout du produit'];
+        } catch (PDOException $e) {
+            error_log('Erreur lors de l\'ajout du produit : ' . $e->getMessage());
+            return ['success' => false, 'message' => 'Erreur technique'];
+        }
+    }
+
+    /**
+     * Modifie un produit existant
+     */
+    public function updateProduct($id, $nom, $stock) {
+        try {
+            $nom = trim($nom);
+            if (empty($nom)) {
+                return ['success' => false, 'message' => 'Veuillez saisir un nom de produit'];
+            }
+
+            $stock = (int)$stock;
+            if ($stock < 0) {
+                $stock = 0;
+            }
+
+            $stmt = $this->db->prepare("UPDATE products SET nom = ?, stock = ?, updated_at = NOW() WHERE id = ?");
+            $result = $stmt->execute([$nom, $stock, $id]);
+
+            if ($result && $stmt->rowCount() > 0) {
+                return [
+                    'success' => true,
+                    'message' => 'Produit modifié avec succès!',
+                    'lowStock' => $stock <= 5
+                ];
+            }
+
+            return ['success' => false, 'message' => 'Produit non trouvé ou aucune modification'];
+        } catch (PDOException $e) {
+            error_log('Erreur lors de la modification : ' . $e->getMessage());
+            return ['success' => false, 'message' => 'Erreur technique'];
+        }
+    }
+
+    /**
+     * Supprime un produit
+     */
+    public function deleteProduct($id) {
+        try {
+            $stmt = $this->db->prepare("DELETE FROM products WHERE id = ?");
+            $result = $stmt->execute([$id]);
+
+            if ($result && $stmt->rowCount() > 0) {
+                return ['success' => true, 'message' => 'Produit supprimé avec succès!'];
+            }
+
+            return ['success' => false, 'message' => 'Produit non trouvé'];
+        } catch (PDOException $e) {
+            error_log('Erreur lors de la suppression : ' . $e->getMessage());
+            return ['success' => false, 'message' => 'Erreur technique'];
+        }
+    }
+
+    /**
+     * Calcule des statistiques globales
+     */
+    public function getStats() {
+        try {
+            $stmt = $this->db->query("
+                SELECT
+                    COUNT(*) as totalProducts,
+                    SUM(stock) as totalStock,
+                    SUM(CASE WHEN stock <= 5 THEN 1 ELSE 0 END) as lowStockCount
+                FROM products
+            ");
+            $stats = $stmt->fetch();
+
+            return [
+                'totalProducts' => (int)$stats['totalProducts'],
+                'totalStock' => (int)$stats['totalStock'],
+                'lowStockCount' => (int)$stats['lowStockCount']
+            ];
+        } catch (PDOException $e) {
+            error_log('Erreur lors du calcul des statistiques : ' . $e->getMessage());
+            return [
+                'totalProducts' => 0,
+                'totalStock' => 0,
+                'lowStockCount' => 0
+            ];
+        }
+    }
+
+    /**
+     * Génère les données CSV
+     */
+    public function generateCSV() {
+        try {
+            $products = $this->getAllProducts();
+            $stats = $this->getStats();
+
+            if (empty($products)) {
+                return ['success' => false, 'message' => 'Aucun produit à exporter'];
+            }
+
+            $bom = "\xEF\xBB\xBF";
+            $csv = $bom;
+            $csv .= "Généré le;" . date('d/m/Y H:i:s') . "\n\n";
+            $csv .= "ID;Nom;Stock;Alerte\n";
+
+            foreach ($products as $p) {
+                $alerte = $p['stock'] <= 5 ? 'Oui' : 'Non';
+                $csv .= $p['id'] . ';' . $p['nom'] . ';' . $p['stock'] . ';' . $alerte . "\n";
+            }
+
+            $csv .= "\n";
+            $csv .= "Total produits;" . $stats['totalProducts'] . "\n";
+            $csv .= "Stock total;" . $stats['totalStock'] . "\n";
+            $csv .= "Produits en alerte;" . $stats['lowStockCount'] . "\n";
+
+            return [
+                'success' => true,
+                'content' => $csv,
+                'filename' => 'stocks_' . date('Y-m-d_H-i-s') . '.csv'
+            ];
+        } catch (Exception $e) {
+            error_log('Erreur lors de la génération CSV : ' . $e->getMessage());
+            return ['success' => false, 'message' => 'Erreur technique'];
+        }
+    }
+}
+?&gt;</code></pre>
+
+                <div class="note">
+                    <strong>Fonctionnalités de la classe Product :</strong>
+                    <ul>
+                        <li><strong>getAllProducts()</strong> : Récupère tous les produits</li>
+                        <li><strong>addProduct()</strong> : Ajoute un nouveau produit</li>
+                        <li><strong>updateProduct()</strong> : Modifie un produit existant</li>
+                        <li><strong>deleteProduct()</strong> : Supprime un produit</li>
+                        <li><strong>getStats()</strong> : Calcule les statistiques (total produits, stock total, alertes)</li>
+                        <li><strong>generateCSV()</strong> : Génère un export CSV des données</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="guide">
+                <h2>📖 Guide d'installation et d'utilisation</h2>
+
+                <p>Maintenant que nous avons vu chaque composant, récapitulons comment <strong>installer et utiliser l'application de gestion de stock</strong> sur votre machine :</p>
+
+                <h3>1. Configurer l'environnement</h3>
+                <div class="step">
+                    Assurez-vous d'avoir installé XAMPP et démarré Apache et MySQL. Placez les fichiers du projet dans le dossier <code>C:\xampp\htdocs\stock-gestion\</code> (ou équivalent selon votre OS).
+                </div>
+
+                <h3>2. Créer la base de données</h3>
+                <div class="step">
+                    Via phpMyAdmin (<code>http://localhost/phpmyadmin/</code>), importez le fichier <code>sql/create_database.sql</code>. Cela va créer la base et la peupler avec les données de test.
+                </div>
+
+                <h3>3. Vérifier la configuration</h3>
+                <div class="step">
+                    Ouvrez <code>http://localhost/stock-gestion/test_installation.php</code> pour vérifier que tout est correctement configuré. Ce script va lister tous les problèmes potentiels.
+                </div>
+
+                <h3>4. Premier lancement</h3>
+                <div class="step">
+                    Accédez à <code>http://localhost/stock-gestion/login.php</code>. Utilisez les identifiants de démo :
+                    <ul>
+                        <li>Utilisateur : <strong>polo</strong></li>
+                        <li>Mot de passe : <strong>bismuth</strong></li>
+                    </ul>
+                    Après connexion, vous arriverez sur la page de gestion des stocks.
+                </div>
+
+                <h3>5. Découverte de l'interface</h3>
+                <div class="step">
+                    <ul>
+                        <li>En haut, vous verrez "Connecté : polo" avec un bouton Déconnexion</li>
+                        <li>Les statistiques affichent : Produits, Stock total, Alertes</li>
+                        <li>Un formulaire permet d'ajouter de nouveaux produits</li>
+                        <li>La liste des produits s'affiche avec possibilité d'augmenter/diminuer le stock</li>
+                        <li>Un bouton "Exporter CSV" permet de télécharger les données</li>
+                    </ul>
+                </div>
+
+                <h3>6. Gestion utilisateurs (admin)</h3>
+                <div class="step">
+                    Déconnectez-vous et reconnectez-vous en tant que <strong>admin</strong> (mot de passe <strong>admin123</strong>). Vous verrez un bouton "Administration" qui permet de :
+                    <ul>
+                        <li>Créer de nouveaux comptes utilisateur</li>
+                        <li>Voir la liste de tous les utilisateurs</li>
+                        <li>Consulter les statistiques système</li>
+                    </ul>
+                </div>
+
+                <div class="warning">
+                    <strong>⚠️ Important pour la production :</strong>
+                    <ul>
+                        <li>Changez les mots de passe par défaut (admin123, bismuth)</li>
+                        <li>Supprimez le fichier test_installation.php</li>
+                        <li>Configurez correctement les paramètres de sécurité</li>
+                        <li>Utilisez HTTPS en production</li>
+                    </ul>
+                </div>
+
+                <h3>7. Déploiement sur un hébergement</h3>
+                <p>Pour mettre l'application en ligne :</p>
+                <ol>
+                    <li>Créez un compte sur un hébergeur PHP/MySQL (000Webhost, InfinityFree, etc.)</li>
+                    <li>Uploadez les fichiers via FTP</li>
+                    <li>Adaptez <code>config/database.php</code> avec les informations de l'hébergeur</li>
+                    <li>Importez la base de données via phpMyAdmin en ligne</li>
+                    <li>Vérifiez l'installation avec test_installation.php</li>
+                    <li>Sécurisez l'application (changez les mots de passe, supprimez test_installation.php)</li>
+                </ol>
+
+                <h3>8. Évolutions possibles</h3>
+                <div class="note">
+                    <strong>💡 Idées d'amélioration :</strong>
+                    <ul>
+                        <li>Ajouter la modification du nom des produits depuis l'interface</li>
+                        <li>Implémenter une confirmation avant suppression</li>
+                        <li>Permettre d'activer/désactiver des utilisateurs</li>
+                        <li>Envoyer des emails de bienvenue</li>
+                        <li>Créer un historique des mouvements de stock</li>
+                        <li>Ajouter des graphiques de statistiques</li>
+                        <li>Intégrer SecurityManager pour limiter les tentatives de login</li>
+                        <li>Améliorer le responsive design</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="conclusion">
+                <h2>🎓 Conclusion</h2>
+
+                <p>Au terme de ce cours, vous avez installé un environnement PHP/MySQL, créé une base de données, et parcouru en profondeur le code d'une application web complète de gestion de stock.</p>
+
+                <p>Vous avez appris comment PHP interagit avec MySQL via PDO, comment sont gérées les sessions pour authentifier les utilisateurs, comment on structure du code en classes pour organiser les fonctionnalités (authentification, produits), ainsi que quelques notions de sécurité (hachage de mot de passe, token CSRF, restrictions d'accès).</p>
+
+                <p>Vous avez également vu l'importance de la séparation front-end/back-end : le PHP fournit les données et les API, tandis que le JavaScript côté client s'occupe de rendre l'application réactive et agréable à utiliser. C'est un schéma très courant dans le développement web moderne.</p>
+
+                <div class="success">
+                    <strong>🎯 Continuez à expérimenter :</strong> Modifiez le code, voyez ce qui se passe si vous changez telle ou telle condition, ajoutez des error_log ou echo pour déboguer. PHP est un langage facile à appréhender et MySQL un outil puissant pour stocker les informations, et vous avez déjà entre les mains une application qui combine les deux de manière concrète.
+                </div>
+
+                <p style="text-align: center; margin-top: 3rem; font-size: 1.2rem;">
+                    <strong>Bon développement PHP/MySQL et bonne gestion ! 🚀</strong>
+                </p>
+            </section>
+        </div>
+
+        <footer>
+            <p><strong>Cours Complet PHP/MySQL - Gestion de Stock</strong></p>
+            <p>Application GreenCart - De Zéro à l'Application Complète</p>
+            <p>Ressource : </p>
+            <p>Pour convertir cette page en PDF, vous pouvez utiliser des outils en ligne comme 
+<a href="https://www.nutrient.io/blog/how-to-convert-html-to-pdf-using-html2pdf/" 
+   style="color: #fff;" 
+   target="_blank" 
+   data-tooltip="Convertir en PDF avec html2pdf.js">
+   html2pdf.js
+</a> 
+ou 
+<a href="https://www.sejda.com/html-to-pdf" 
+   style="color: #fff;" 
+   target="_blank" 
+   data-tooltip="Convertir en PDF avec Sejda">
+   Sejda
+</a>.
+</p>
+<p>
+    Pour créer une infobulle personalisée, consultez ce tutoriel :
+    <a href="https://outils-web.fr/des-tooltips-info-bulles-en-css3-3-methodes-simples/" 
+   style="color: #fff;" 
+   target="_blank" 
+   data-tooltip="Créer une infobulle personnalisée">
+   Outils Web
+</a>.
+</p>
+
+
+            
+            <div class="footer-scroll-top">
+                <button id="footerScrollBtn" title="Retour rapide en haut" aria-label="Retour rapide en haut de la page">
+                    <span aria-hidden="true">⬆</span> Retour haut
+                </button>
+            </div>
+        </footer>
+    </div>
+
+    <!-- 🚀 Bouton de retour haut de page accessible -->
+    <button id="scrollTopBtn" title="Remonter en haut de la page" aria-label="Remonter en haut de la page">
+        <span aria-hidden="true">⬆️</span>
+    </button>
+
+    <!-- 🌟 Éléments flottants du supermarché -->
+    <div class="floating-items">
+        <div class="floating-item">🥫</div>
+        <div class="floating-item">🎃</div>
+        <div class="floating-item">🥛</div>
+        <div class="floating-item">🧴</div>
+        <div class="floating-item">🛒</div>
+        <div class="floating-item">📦</div>
+        <div class="floating-item">🥦</div>
+        <div class="floating-item">🍞</div>
+        <div class="floating-item">🍋</div>
+        <div class="floating-item">🥕</div>
+        <div class="floating-item">🍶</div>
+        <div class="floating-item">🥬</div>
+        <div class="floating-item">🍇</div>
+        <div class="floating-item">🍪</div>
+        <div class="floating-item">🧃</div>
+    </div>
+
+    <script src="js/script.js"></script>
+
+    <script>
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,974 @@
+/* ==========================================================
+   🌿 THEME SUPERMARCHÉ - GESTION DE STOCK
+   Version finale ACCESSIBLE + ÉPOUSTOUFLANTE
+   ========================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* -------------------- BODY -------------------- */
+body {
+  font-family: 'Inter', sans-serif;
+  color: #333;
+  overflow-x: hidden;
+  position: relative;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5fff8 0%, #e8f5e9 100%);
+}
+
+/* 🌌 ANIMATION DE FOND – reflets et particules vertes */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -2;
+}
+
+body::before {
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(0, 200, 83, 0.04) 0px,
+    rgba(0, 200, 83, 0.04) 2px,
+    transparent 2px,
+    transparent 6px
+  );
+  animation: shimmer 20s linear infinite;
+}
+
+body::after {
+  background-image: radial-gradient(
+      circle at 20% 20%,
+      rgba(0, 200, 83, 0.15),
+      transparent 40%
+    ),
+    radial-gradient(circle at 80% 40%, rgba(76, 175, 80, 0.12), transparent 40%),
+    radial-gradient(circle at 60% 80%, rgba(139, 195, 74, 0.15), transparent 40%);
+  animation: particles 30s ease-in-out infinite alternate;
+}
+
+/* Reflets et particules */
+@keyframes shimmer {
+  from { background-position: 0 0; }
+  to { background-position: 400px 400px; }
+}
+@keyframes particles {
+  0% { background-position: 0% 0%, 100% 50%, 50% 100%; }
+  50% { background-position: 50% 50%, 50% 100%, 100% 50%; }
+  100% { background-position: 100% 100%, 0% 50%, 50% 0%; }
+}
+
+/* -------------------- ELEMENTS FLOTTANTS -------------------- */
+.floating-items {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -1;
+}
+
+.floating-item {
+  position: absolute;
+  font-size: 2.5rem;
+  opacity: 0.25;
+  animation: floatY 12s ease-in-out infinite;
+  filter: drop-shadow(0 0 6px rgba(0, 200, 83, 0.5));
+}
+
+@keyframes floatY {
+  0% { transform: translateY(0) translateX(0) rotate(0deg); }
+  25% { transform: translateY(-40px) translateX(10px) rotate(4deg); }
+  50% { transform: translateY(0) translateX(-10px) rotate(-4deg); }
+  75% { transform: translateY(-30px) translateX(5px) rotate(2deg); }
+  100% { transform: translateY(0) translateX(0) rotate(0deg); }
+}
+
+/* ✅ Répartition sur toute la page */
+.floating-item:nth-child(1) { left: 3%;   top: 5%;   animation-delay: 0s; }
+.floating-item:nth-child(2) { left: 15%;  top: 25%;  animation-delay: 1s; }
+.floating-item:nth-child(3) { left: 30%;  top: 10%;  animation-delay: 2s; }
+.floating-item:nth-child(4) { left: 50%;  top: 5%;   animation-delay: 3s; }
+.floating-item:nth-child(5) { left: 70%;  top: 15%;  animation-delay: 4s; }
+.floating-item:nth-child(6) { left: 85%;  top: 10%;  animation-delay: 5s; }
+.floating-item:nth-child(7) { left: 8%;   top: 55%;  animation-delay: 2.5s; }
+.floating-item:nth-child(8) { left: 25%;  top: 65%;  animation-delay: 3.5s; }
+.floating-item:nth-child(9) { left: 45%;  top: 60%;  animation-delay: 4.5s; }
+.floating-item:nth-child(10){ left: 65%;  top: 55%;  animation-delay: 5.5s; }
+.floating-item:nth-child(11){ left: 82%;  top: 65%;  animation-delay: 6.5s; }
+.floating-item:nth-child(12){ left: 10%;  top: 85%;  animation-delay: 1.5s; }
+.floating-item:nth-child(13){ left: 35%;  top: 90%;  animation-delay: 2.5s; }
+.floating-item:nth-child(14){ left: 60%;  top: 88%;  animation-delay: 3.5s; }
+.floating-item:nth-child(15){ left: 80%;  top: 92%;  animation-delay: 4.5s; }
+
+/* -------------------- CONTAINER -------------------- */
+.container {
+  max-width: 1200px;
+  margin: 2rem auto;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  animation: fadeIn 1.5s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* -------------------- HEADER -------------------- */
+header {
+  background: linear-gradient(135deg, #00c853 0%, #2e7d32 100%);
+  color: white;
+  text-align: center;
+  padding: 3rem 2rem;
+  position: relative;
+}
+header::after {
+  content: "";
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 4px;
+  background: #a5d6a7;
+  border-radius: 2px;
+}
+header h1 {
+  font-size: 2.8rem;
+  letter-spacing: 1px;
+  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+header p {
+  font-size: 1.3rem;
+  opacity: 0.95;
+  text-align: center;
+}
+
+/* ==========================================================
+   🌿 SPAN GREENCART – centré, élégant, responsive, effet pulse
+   ========================================================== */
+.greencart {
+  display: inline-block;
+  background: linear-gradient(135deg, #00c853, #1b5e20);
+  color: #ffffff;
+  text-align: center;
+  padding: 0.6rem 1.5rem;
+  border-radius: 25px;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  outline: 2px solid #a5d6a7;
+  margin: 0.5rem auto;
+  transition: all 0.3s ease;
+  animation: greencartPulse 3s ease-in-out infinite;
+}
+
+/* 🌟 Animation Pulse douce */
+@keyframes greencartPulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 10px rgba(0, 230, 118, 0.3);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px rgba(0, 230, 118, 0.6);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 10px rgba(0, 230, 118, 0.3);
+  }
+}
+
+.greencart:hover {
+  background: linear-gradient(135deg, #00e676, #2e7d32);
+  transform: scale(1.07);
+  box-shadow: 0 0 25px rgba(0, 230, 118, 0.8);
+}
+
+/* -------------------- NAVBAR -------------------- */
+nav {
+  background: #1b5e20;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+nav a {
+  color: #f1f1f1;
+  text-decoration: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+nav a:hover,
+nav a:focus-visible {
+  background: #43a047;
+  color: #fff;
+  transform: translateY(-2px);
+  outline: 2px solid #a5d6a7;
+}
+
+/* -------------------- CONTENT -------------------- */
+.content {
+  padding: 2rem 3rem;
+  line-height: 1.8;
+}
+
+/* -------------------- TABLE DES MATIERES -------------------- */
+.toc {
+  background: linear-gradient(135deg, #e8f5e9, #f1f8e9);
+  padding: 1.5rem;
+  border-radius: 12px;
+  margin-bottom: 2rem;
+  border-left: 5px solid #00c853;
+}
+.toc h2 {
+  color: #1b5e20;
+  margin-top: 0;
+}
+.toc ul {
+  list-style: none;
+  margin-left: 0;
+}
+.toc li {
+  margin: 0.5rem 0;
+}
+.toc a {
+  color: #2e7d32;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+.toc a:hover {
+  color: #00a152;
+  padding-left: 10px;
+}
+
+/* -------------------- CONTENU GLOBAL -------------------- */
+a {
+  text-decoration: none;
+  color: #2e7d32;
+}
+a:hover,
+a:focus {
+  color: #00a152;
+  text-decoration: none;
+}
+
+/* -------------------- TITRES -------------------- */
+h2 {
+  color: #2e7d32;
+  border-bottom: 3px solid #81c784;
+  display: inline-block;
+  padding-bottom: 0.4rem;
+  margin: 2rem 0 1rem 0;
+  font-size: 1.9rem;
+}
+h3 {
+  color: #388e3c;
+  margin: 1.5rem 0 1rem 0;
+}
+h4 {
+  color: #1b5e20;
+  margin: 1rem 0 0.5rem 0;
+}
+
+/* -------------------- TEXTES -------------------- */
+p { margin: 1rem 0; text-align: justify; }
+ul, ol { margin: 1rem 0 1rem 2rem;}
+li { margin: 0.4rem 0; font-size: 1.1rem;}
+
+/* -------------------- CODE -------------------- */
+code {
+  background: #1b5e20;
+  color: #ffffff;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-family: 'Courier New', monospace;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+/* Styles pour les blocs de code avec badge de copie */
+pre {
+  background: rgba(40, 44, 52, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #abb2bf;
+  padding: 25px;
+  border-radius: 15px;
+  margin: 20px 0;
+  position: relative;
+  overflow-x: auto;
+  box-shadow: 
+    0 10px 30px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+pre:hover {
+  box-shadow: 
+    0 15px 45px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transform: translateY(-3px);
+}
+
+pre::before {
+  content: 'CODE 📋';
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 10;
+  user-select: none;
+}
+
+pre:hover::before {
+  transform: scale(1.1) translateY(-2px);
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+  background: linear-gradient(135deg, #7c3aed, #a855f7);
+}
+
+pre.copied::before {
+  content: '✓ Copié !';
+  background: linear-gradient(135deg, #10b981, #059669);
+  animation: successPulse 0.4s ease;
+}
+
+@keyframes successPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+pre::after {
+  content: 'Copier le code';
+  position: absolute;
+  top: 50px;
+  right: 15px;
+  background: rgba(0, 0, 0, 0.9);
+  backdrop-filter: blur(10px);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 11px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  white-space: nowrap;
+  z-index: 11;
+  transform: translateY(-5px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+pre:hover::after {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+code {
+  font-family: 'Courier New', Consolas, monospace;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* -------------------- BLOCS SPECIAUX -------------------- */
+.step {
+  background: #e3f2fd;
+  border-left: 5px solid #2196f3;
+  padding: 1rem;
+  margin: 1rem 0;
+  border-radius: 8px;
+}
+
+.note, .warning, .success {
+  border-radius: 8px;
+  padding: 1.2rem 1.5rem;
+  margin: 1.5rem 0;
+  line-height: 1.7;
+  font-weight: 500;
+  animation: slideIn 0.8s ease;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.note { background: #e3f2fd; border-left: 6px solid #2196f3; }
+.warning { background: #fff8e1; border-left: 6px solid #ffb300; }
+.success { background: #e8f5e9; border-left: 6px solid #43a047; }
+
+/* -------------------- FOOTER -------------------- */
+footer {
+  background: #1b5e20;
+  color: #fff;
+  text-align: center;
+  padding: 2rem 1rem;
+  margin-top: 3rem;
+  border-top: 5px solid #00c853;
+}
+footer p { margin: 0.3rem 0; }
+
+.footer-scroll-top {
+  margin-top: 1.5rem;
+}
+
+#footerScrollBtn {
+  background: linear-gradient(135deg, #006400, #1b5e20);
+  color: #ffffff;
+  border: none;
+  border-radius: 50px;
+  padding: 0.9rem 2rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0 0 15px rgba(0, 100, 0, 0.6);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 3px rgba(0, 0, 0, 0.5);
+}
+
+#footerScrollBtn:hover,
+#footerScrollBtn:focus-visible {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 0 25px rgba(0, 230, 118, 0.9);
+  background: linear-gradient(135deg, #00a152, #004d25);
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+/* ==========================================================
+   🚀 BOUTON FLOTANT RETOUR HAUT
+   ========================================================== */
+#scrollTopBtn {
+  position: fixed;
+  bottom: 40px;
+  right: 40px;
+  z-index: 999;
+  display: none;
+  background: linear-gradient(135deg, #006400, #1b5e20);
+  color: #ffffff;
+  border: none;
+  border-radius: 50%;
+  width: 65px;
+  height: 65px;
+  font-size: 1.8rem;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(0, 100, 0, 0.6);
+  transition: all 0.4s ease;
+  text-shadow: 0 2px 3px rgba(0, 0, 0, 0.5);
+}
+
+#scrollTopBtn:hover,
+#scrollTopBtn:focus-visible {
+  transform: scale(1.15) rotate(360deg);
+  background: linear-gradient(135deg, #00a152, #004d25);
+  box-shadow: 0 0 30px rgba(0, 230, 118, 0.9);
+  outline: 3px solid #ffffff;
+  outline-offset: 4px;
+}
+
+/* ==========================================================
+   🌿 BARRE DE DÉFILEMENT GREENCART
+   ========================================================== */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: linear-gradient(180deg, #f5fff8 0%, #e8f5e9 100%);
+  border-radius: 10px;
+  box-shadow: inset 0 0 8px rgba(0, 100, 0, 0.15);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #00c853 0%, #2e7d32 100%);
+  border-radius: 10px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  box-shadow:
+    0 0 15px rgba(0, 200, 83, 0.5),
+    0 0 30px rgba(0, 230, 118, 0.4),
+    inset 0 0 20px rgba(255, 255, 255, 0.4),
+    0 0 20px rgba(0, 200, 83, 0.6);
+  min-height: 150px;
+  transition: all 0.3s ease;
+  animation: thumbBreath 2.8s infinite ease-in-out;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #00e676, #1b5e20);
+  box-shadow:
+    0 0 25px rgba(0, 230, 118, 0.9),
+    0 0 40px rgba(0, 200, 83, 0.7),
+    inset 0 0 25px rgba(255, 255, 255, 0.6);
+  transform: scale(1.07);
+}
+
+@keyframes thumbBreath {
+  0% {
+    box-shadow:
+      0 0 10px rgba(0, 200, 83, 0.4),
+      inset 0 0 10px rgba(255, 255, 255, 0.3);
+  }
+  50% {
+    box-shadow:
+      0 0 30px rgba(0, 230, 118, 0.8),
+      inset 0 0 20px rgba(255, 255, 255, 0.6);
+  }
+  100% {
+    box-shadow:
+      0 0 10px rgba(0, 200, 83, 0.4),
+      inset 0 0 10px rgba(255, 255, 255, 0.3);
+  }
+}
+
+/* ==========================================================
+   🕒 DATE & HEURE DYNAMIQUE
+   ========================================================== */
+.datetime {
+  margin-top: 1.5rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.5px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #00e676, #2e7d32);
+  padding: 0.7rem 2rem;
+  border-radius: 40px;
+  display: inline-block;
+  box-shadow: 0 0 25px rgba(0, 230, 118, 0.6), 0 0 10px rgba(0, 255, 0, 0.2);
+  animation: glowPulse 2s infinite ease-in-out;
+  transition: transform 0.3s ease;
+}
+
+.datetime:hover {
+  transform: scale(1.05);
+}
+
+@keyframes glowPulse {
+  0% {
+    box-shadow: 0 0 10px rgba(0, 230, 118, 0.3), 0 0 5px rgba(0, 255, 0, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(0, 230, 118, 0.7), 0 0 15px rgba(0, 255, 0, 0.3);
+  }
+  100% {
+    box-shadow: 0 0 10px rgba(0, 230, 118, 0.3), 0 0 5px rgba(0, 255, 0, 0.1);
+  }
+}
+
+/* ==========================================================
+   🌿 LOGO GREENCHART
+   ========================================================== */
+.logo-container {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+.header-logo {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #a5d6a7;
+  box-shadow:
+    0 0 15px rgba(0, 230, 118, 0.6),
+    0 0 35px rgba(0, 200, 83, 0.4),
+    0 0 50px rgba(0, 230, 118, 0.3);
+  animation: logoPulse 3s ease-in-out infinite;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+@keyframes logoPulse {
+  0% {
+    transform: scale(1);
+    box-shadow:
+      0 0 10px rgba(0, 230, 118, 0.3),
+      0 0 25px rgba(0, 200, 83, 0.2);
+  }
+  50% {
+    transform: scale(1.08);
+    box-shadow:
+      0 0 25px rgba(0, 230, 118, 0.8),
+      0 0 50px rgba(0, 200, 83, 0.5);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow:
+      0 0 10px rgba(0, 230, 118, 0.3),
+      0 0 25px rgba(0, 200, 83, 0.2);
+  }
+}
+
+.header-logo:hover {
+  transform: scale(1.1) rotate(3deg);
+  box-shadow:
+    0 0 40px rgba(0, 255, 150, 0.9),
+    0 0 80px rgba(0, 230, 118, 0.7);
+  border-color: #00e676;
+}
+
+/* ==========================================================
+   📄 BOUTON TÉLÉCHARGEMENT PDF - ÉPOUSTOUFLANT
+   ========================================================== */
+.pdf-button-container {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 10;
+}
+
+#downloadPdfBtn {
+  background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+  color: #ffffff;
+  border: none;
+  border-radius: 50px;
+  padding: 0.9rem 2rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  box-shadow: 
+    0 0 20px rgba(255, 107, 107, 0.6),
+    0 5px 15px rgba(0, 0, 0, 0.3);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  animation: pdfPulse 2s infinite ease-in-out;
+}
+
+@keyframes pdfPulse {
+  0% {
+    box-shadow: 
+      0 0 15px rgba(255, 107, 107, 0.4),
+      0 5px 15px rgba(0, 0, 0, 0.2);
+  }
+  50% {
+    box-shadow: 
+      0 0 35px rgba(255, 107, 107, 0.8),
+      0 8px 25px rgba(0, 0, 0, 0.4);
+  }
+  100% {
+    box-shadow: 
+      0 0 15px rgba(255, 107, 107, 0.4),
+      0 5px 15px rgba(0, 0, 0, 0.2);
+  }
+}
+
+#downloadPdfBtn:hover,
+#downloadPdfBtn:focus-visible {
+  transform: translateY(-5px) scale(1.05);
+  background: linear-gradient(135deg, #ff8787, #ff6348);
+  box-shadow: 
+    0 0 40px rgba(255, 107, 107, 0.9),
+    0 10px 30px rgba(0, 0, 0, 0.5);
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+#downloadPdfBtn:active {
+  transform: translateY(-2px) scale(1.02);
+}
+
+#downloadPdfBtn.generating {
+  background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+  cursor: wait;
+  animation: generating 1.5s infinite linear;
+}
+
+@keyframes generating {
+  0% { opacity: 0.8; }
+  50% { opacity: 1; }
+  100% { opacity: 0.8; }
+}
+
+/* ==========================================================
+   📱 RESPONSIVE
+   ========================================================== */
+@media (max-width: 992px) {
+  .greencart {
+    font-size: 0.95rem;
+    padding: 0.5rem 1.3rem;
+  }
+  .header-logo {
+    width: 75px;
+    height: 75px;
+  }
+  .logo-container {
+    top: 15px;
+    left: 15px;
+  }
+  .pdf-button-container {
+    top: 15px;
+    right: 15px;
+  }
+  #downloadPdfBtn {
+    font-size: 1rem;
+    padding: 0.7rem 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .greencart {
+    font-size: 0.9rem;
+    padding: 0.45rem 1.1rem;
+    border-radius: 20px;
+  }
+  header h1 {
+    font-size: 2rem;
+  }
+  header p {
+    font-size: 1.1rem;
+  }
+  .content {
+    padding: 1.5rem;
+  }
+  h2 {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .header-logo {
+    width: 60px;
+    height: 60px;
+  }
+  .logo-container {
+    top: 10px;
+    left: 10px;
+  }
+  .pdf-button-container {
+    position: relative;
+    top: 0;
+    right: 0;
+    margin: 1rem auto;
+    text-align: center;
+  }
+  #downloadPdfBtn {
+    font-size: 0.9rem;
+    padding: 0.6rem 1.2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .greencart {
+    font-size: 0.85rem;
+    padding: 0.4rem 1rem;
+    width: auto;
+  }
+  nav {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  nav a {
+    text-align: center;
+  }
+}
+
+/* Pour afficher une belle infobulle */
+/* ==========================================================
+   🌟 INFOBULLES ÉPOUSTOUFLANTES AU SURVOL DES LIENS
+   ========================================================== */
+a[data-tooltip] {
+  position: relative;
+  cursor: help;
+}
+
+a[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 150%;
+  left: 50%;
+  transform: translateX(-50%) scale(0.8);
+  opacity: 0;
+  visibility: hidden;
+  background: linear-gradient(135deg, #00c853, #2e7d32);
+  color: #fff;
+  padding: 0.6rem 1rem;
+  border-radius: 12px;
+  white-space: nowrap;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  box-shadow: 0 4px 20px rgba(0, 200, 83, 0.5);
+  transition: all 0.3s ease;
+  z-index: 1000;
+}
+
+a[data-tooltip]::before {
+  content: '';
+  position: absolute;
+  bottom: 135%;
+  left: 50%;
+  transform: translateX(-50%) scale(0.8);
+  border-width: 8px;
+  border-style: solid;
+  border-color: #00c853 transparent transparent transparent;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+a[data-tooltip]:hover::after,
+a[data-tooltip]:hover::before {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) scale(1);
+}
+
+/* Effet de pulsation subtile au survol */
+a[data-tooltip]:hover::after {
+  animation: tooltipPulse 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes tooltipPulse {
+  from {
+    box-shadow: 0 0 10px rgba(0, 230, 118, 0.4), 0 0 20px rgba(0, 200, 83, 0.3);
+  }
+  to {
+    box-shadow: 0 0 25px rgba(0, 230, 118, 0.8), 0 0 40px rgba(0, 200, 83, 0.5);
+  }
+}
+/* ==========================================================
+   🌟 INFOBULLES ÉPOUSTOUFLANTES AU SURVOL DES LIENS
+   ========================================================== */
+
+/* ==========================================================
+   🧾 MODE CLAIR POUR EXPORT PDF
+   Supprime les fonds opaques, les dégradés et les ombres
+   pour une lecture fluide sur papier ou en numérique
+   ========================================================== */
+/* ==========================================================
+   🧾 THÈME CLAIR PDF (appliqué avant export)
+   ========================================================== */
+.pdf-light-mode,
+.pdf-light-mode * {
+  background: #ffffff !important;
+  color: #000000 !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+  background-image: none !important;
+  border-color: #ccc !important;
+}
+
+@media print {
+  body, .container, header, nav, footer, section, .toc, .step, .note, .warning, .success {
+    background: #ffffff !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  /* Supprimer les effets décoratifs */
+  body::before, body::after, .floating-items, .floating-item {
+    display: none !important;
+  }
+
+  /* Supprimer les dégradés et flous */
+  * {
+    background-image: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  /* Liens en noir soulignés pour impression */
+  a, a:visited {
+    color: #000000 !important;
+    text-decoration: underline !important;
+  }
+
+  /* Code et blocs sans fond foncé */
+  pre, code {
+    background: #f8f8f8 !important;
+    color: #000000 !important;
+    border: 1px solid #ddd !important;
+    box-shadow: none !important;
+  }
+
+  /* En-tête simplifié */
+  header {
+    background: none !important;
+    border: none !important;
+  }
+
+  /* Suppression du bouton PDF et des éléments flottants */
+  .pdf-button-container,
+  #scrollTopBtn,
+  #footerScrollBtn {
+    display: none !important;
+  }
+
+  /* Table des matières en style sobre */
+  .toc {
+    border-left: 3px solid #555 !important;
+  }
+
+  /* Enlever les transitions et animations */
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* Police plus grande pour lecture imprimée */
+  body {
+    font-size: 14pt !important;
+    line-height: 1.6 !important;
+  }
+}
+
+/* ==========================================================
+   🧾 FOND SPÉCIAL PDF - COULEUR THÈME GREENCART
+   ========================================================== */
+.pdf-green-bg {
+  /* background: linear-gradient(180deg, #e8f5e9 0%, #f1f8e9 100%) !important; */
+  background: linear-gradient(180deg, #dfffe0 0%, #e6f8e7 100%) !important;
+
+  color: #000 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  border: none !important;
+}
+.pdf-green-bg * {
+  background: transparent !important;
+  color: #1b5e20 !important;
+}
